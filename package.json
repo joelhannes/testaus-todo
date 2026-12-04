@@ -19,7 +19,22 @@
   },
   "devDependencies": {
     "cross-env": "^7.0.3",
+    "cypress": "^16.3.0",
     "jsdom": "^25.0.1",
-    "vitest": "^2.1.9"
-  }
+    "vitest": "^5.1.1"
+  },
+  "main": "server.js",
+  "directories": {
+    "test": "tests"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelhannes/testaus-todo.git"
+  },
+  "keywords": [],
+  "author": "Joel Hänninen",
+  "bugs": {
+    "url": "https://github.com/joelhannes/testaus-todo/issues"
+  },
+  "homepage": "https://github.com/joelhannes/testaus-todo#readme"
 }
