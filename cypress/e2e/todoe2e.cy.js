@@ -1,4 +1,4 @@
-describe('Tehtävän luonti', () => {
+describe('Tehtävän luonti, e2e testit toimii!', () => {
   beforeEach(() => {
     cy.visit('http://localhost:5173');
     cy.clearLocalStorage();
