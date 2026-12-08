@@ -39,7 +39,6 @@ jobs:
           cache: npm
       - uses: cypress-io/github-action@v6
         with:
-          build: npm run build
           start: npm run start
           wait-on: 'http://localhost:3000'
           wait-on-timeout: 120
