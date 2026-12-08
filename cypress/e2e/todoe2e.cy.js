@@ -66,4 +66,30 @@ describe('Tehtävän luonti, e2e testit toimii!', () => {
       .and('contain', 'Medium')
       .and('contain', 'In progress');
   });
+
+  it('Testaillaan järjestelyfeature kolmella tehtävällä', () => {
+    luoTehtava('Low task', 'Low priority test', 'low', 'To do');
+    luoTehtava('Medium task', 'Medium priority test', 'medium', 'To do');
+    luoTehtava('High task', 'High priority test', 'high', 'To do');
+
+    cy.get('[data-priority-filter="low"]') //pelkkä lowi näkyy
+      .click()
+      .should('have.attr', 'aria-pressed', 'true');
+    cy.get('.task').should('have.length', 1).and('contain', 'Low task');
+
+    cy.get('[data-priority-filter="medium"]') //pelkkä mediumi näkyy
+      .click()
+      .should('have.attr', 'aria-pressed', 'true');
+    cy.get('.task').should('have.length', 1).and('contain', 'Medium task');
+
+    cy.get('[data-priority-filter="high"]')
+      .click()
+      .should('have.attr', 'aria-pressed', 'true'); //pelkkä highi näkyy
+    cy.get('.task').should('have.length', 1).and('contain', 'High task');
+
+    cy.get('[data-priority-filter="high"]') //highia uudelleenpainaessa näkyy taas kaikki
+      .click()
+      .should('have.attr', 'aria-pressed', 'false');
+    cy.get('.task').should('have.length', 3);
+  });
 });
