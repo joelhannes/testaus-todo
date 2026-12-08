@@ -53,7 +53,7 @@ let tasks = loadTasks();
 let selectedPriority = null;
 
 // Tuodaan valitut näkyville
-function valitut() {
+function render() {
   list.innerHTML = '';
   const visibleTasks = selectedPriority
     ? tasks.filter((task) => task.priority === selectedPriority)
