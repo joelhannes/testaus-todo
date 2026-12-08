@@ -37,11 +37,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
-
-      # Väliaikainen debug: näyttää kaatuuko serveri
-      - run: npm ci
-      - run: timeout 10 npm run start || true
-
       - uses: cypress-io/github-action@v7
         with:
           start: npm run start
