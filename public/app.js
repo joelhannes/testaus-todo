@@ -46,20 +46,36 @@ const list = /** @type {HTMLUListElement} */ (
 const emptyState = /** @type {HTMLElement} */ (
   document.getElementById('empty-state')
 );
+const priorityFilters = document.querySelectorAll('[data-priority-filter]');
 
-// State
+// Taskien tila
 let tasks = loadTasks();
+let selectedPriority = null;
 
-// Render
-function render() {
+// Tuodaan valitut näkyville
+function valitut() {
   list.innerHTML = '';
-  if (!tasks.length) {
+  const visibleTasks = selectedPriority
+    ? tasks.filter((task) => task.priority === selectedPriority)
+    : tasks;
+
+  priorityFilters.forEach((button) => {
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.priorityFilter === selectedPriority),
+    );
+  });
+
+  if (!visibleTasks.length) {
+    emptyState.textContent = tasks.length
+      ? 'No tasks with this priority.'
+      : 'No tasks yet. Add your first task above.';
     emptyState.style.display = 'block';
     return;
   }
   emptyState.style.display = 'none';
 
-  sortTasks(tasks).forEach((t) => {
+  sortTasks(visibleTasks).forEach((t) => {
     const li = document.createElement('li');
     li.className = 'task' + (t.completed ? ' done' : '');
     li.dataset.id = t.id;
@@ -86,8 +102,18 @@ function render() {
 					</div>
 				`;
     list.appendChild(li);
+    /* Copilotin kanssa painiessa oli kuullemma järkevä rakentaa tämä HTML tänne sisälle,
+     jotta se on helpompi kuljettaa escape html testin lävitse*/
   });
 }
+
+priorityFilters.forEach((button) => {
+  button.addEventListener('click', () => {
+    const priority = button.dataset.priorityFilter;
+    selectedPriority = selectedPriority === priority ? null : priority;
+    render();
+  });
+});
 
 // Form handling
 form.addEventListener('submit', (e) => {
